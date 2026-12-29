@@ -1,0 +1,1567 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Smart Stays &amp; Casa Pronta</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    /* Paletas oficiais e variáveis dinâmicas */
+    :root,
+    [data-theme="smart"] {
+      --brand-bg: #f5f2ee;
+      --brand-header: #3b3532;
+      --brand-header-dark: #2c2725;
+      --brand-primary: #3b3532;
+      --brand-accent: #b89b72;
+      --brand-tint: #ebe6df;
+      --brand-text: #2a2523;
+      --brand-border: #e0d9d0;
+    }
+
+    [data-theme="pronta"] {
+      --brand-bg: #eef4f0;
+      --brand-header: #1f4030;
+      --brand-header-dark: #162f23;
+      --brand-primary: #1f4030;
+      --brand-accent: #4e7356;
+      --brand-tint: #dfe9e2;
+      --brand-text: #152b20;
+      --brand-border: #cddbd2;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      background-color: #d6d3ce;
+      color: var(--brand-text);
+    }
+
+    #app-shell {
+      background-color: var(--brand-bg);
+      color: var(--brand-text);
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    #app-header {
+      background: linear-gradient(135deg, var(--brand-header) 0%, var(--brand-header-dark) 100%);
+      transition: background 0.3s ease;
+    }
+
+    .brand-serif {
+      font-family: Georgia, "Times New Roman", serif;
+      letter-spacing: 0.05em;
+    }
+
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    .custom-scrollbar::-webkit-scrollbar { width: 5px; height: 5px; }
+    .custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
+    .custom-scrollbar::-webkit-scrollbar-thumb { background: rgba(0, 0, 0, 0.18); border-radius: 999px; }
+
+    @media (min-width: 640px) {
+      #app-shell {
+        box-shadow: 0 25px 50px -12px rgba(28, 25, 23, 0.3), 0 0 0 1px rgba(28, 25, 23, 0.08);
+      }
+    }
+
+    input, select, textarea, button {
+      font-family: inherit;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex justify-center items-start sm:py-4">
+
+  <!-- Container Principal Mobile/Tablet -->
+  <div id="app-shell" data-theme="smart" class="w-full sm:max-w-[480px] min-h-screen sm:min-h-[820px] sm:max-h-[94vh] sm:rounded-[30px] flex flex-col relative overflow-hidden">
+
+    <!-- CABEÇALHO FIXO -->
+    <header id="app-header" class="sticky top-0 z-30 text-white px-4 pt-3 pb-3.5 shadow-md">
+      <!-- Alternador de Marca -->
+      <div class="bg-black/25 p-1 rounded-2xl flex items-center gap-1 mb-3 border border-white/10">
+        <button type="button" onclick="switchMode('smart')" id="mode-btn-smart" class="flex-1 py-2 px-2 rounded-xl text-[11px] font-bold transition flex items-center justify-center gap-1.5 bg-[#f5f2ee] text-[#3b3532] shadow-sm">
+          <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V7l8-4v18"/><path d="M19 21V11l-6-4"/></svg>
+          <span>Gestão Smart Stays</span>
+        </button>
+        <button type="button" onclick="switchMode('pronta')" id="mode-btn-pronta" class="flex-1 py-2 px-2 rounded-xl text-[11px] font-bold transition flex items-center justify-center gap-1.5 text-white/90 hover:text-white">
+          <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/></svg>
+          <span>Equipe Casa Pronta</span>
+        </button>
+      </div>
+
+      <!-- Logotipo Oficial Inline -->
+      <div class="flex items-center justify-between gap-2">
+        <!-- Logo Smart Stays -->
+        <div id="logo-smart-stays" class="flex items-center gap-3 min-w-0">
+          <div class="w-11 h-11 rounded-2xl bg-white/10 border border-[#b89b72]/50 flex items-center justify-center shrink-0">
+            <svg width="32" height="28" viewBox="0 0 64 52" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Logo Smart Stays">
+              <path d="M12 24L32 7L52 24V45H12V24Z" stroke="#b89b72" stroke-width="3" stroke-linejoin="round"/>
+              <path d="M26 45V32H38V45" stroke="#f5f2ee" stroke-width="2.6" stroke-linejoin="round"/>
+              <circle cx="32" cy="21" r="3.5" stroke="#b89b72" stroke-width="2.5"/>
+            </svg>
+          </div>
+          <div class="min-w-0">
+            <h1 class="brand-serif text-[19px] font-bold leading-none text-[#f5f2ee] tracking-wider">SMART STAYS</h1>
+            <p class="text-[9px] text-[#b89b72] font-semibold tracking-[0.18em] uppercase mt-1 truncate">Gestão de Propriedades</p>
+          </div>
+        </div>
+
+        <!-- Logo Casa Pronta -->
+        <div id="logo-casa-pronta" class="hidden items-center gap-2.5 min-w-0">
+          <div class="bg-[#eef4f0] rounded-2xl px-3 py-1.5 shadow-sm border border-[#4e7356]/40 flex items-center gap-2 shrink-0">
+            <svg width="26" height="26" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Logo Casa Pronta">
+              <path d="M6 22L24 7L42 22V41H6V22Z" stroke="#1f4030" stroke-width="3.2" stroke-linejoin="round"/>
+              <path d="M16 26.5L22 32.5L33 20.5" stroke="#4e7356" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <div class="leading-none">
+              <div class="brand-serif text-[14px] font-bold tracking-wide flex items-baseline gap-1">
+                <span class="text-[#1f4030]">CASA</span>
+                <span class="text-[#4e7356]">PRONTA</span>
+              </div>
+              <p class="text-[8px] font-bold text-[#4e7356] mt-0.5 uppercase tracking-wider">Serviços de Higienização</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Data Atual -->
+        <div class="flex items-center gap-1.5 bg-white/15 border border-white/15 px-2.5 py-1 rounded-full text-[10px] font-semibold shrink-0">
+          <span id="header-dot" class="w-1.5 h-1.5 rounded-full bg-[#b89b72]"></span>
+          <span id="header-date-pill">Hoje</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- ÁREA DE CONTEÚDO PRINCIPAL -->
+    <main class="flex-1 overflow-y-auto px-3.5 pt-3.5 pb-24 custom-scrollbar space-y-4">
+
+      <!-- ===================================== -->
+      <!-- MODO 1: GESTÃO SMART STAYS            -->
+      <!-- ===================================== -->
+      <div id="mode-smart-container" class="space-y-4">
+
+        <!-- ABA 1: HOJE -->
+        <section id="smart-tab-today" class="space-y-4">
+          <!-- KPIs -->
+          <div class="grid grid-cols-2 gap-2.5">
+            <div class="bg-white rounded-2xl border border-[#e0d9d0] p-3 shadow-sm">
+              <p class="text-[10px] font-bold text-[#6e655f] uppercase tracking-wide">Movimento Hoje</p>
+              <div class="flex items-baseline gap-1.5 mt-1">
+                <span id="kpi-today-in" class="text-xl font-extrabold text-emerald-700">0</span>
+                <span class="text-[10px] font-semibold text-stone-500">in</span>
+                <span class="text-stone-300">•</span>
+                <span id="kpi-today-out" class="text-xl font-extrabold text-amber-600">0</span>
+                <span class="text-[10px] font-semibold text-stone-500">out</span>
+              </div>
+              <p class="text-[10px] text-stone-400 mt-0.5">Check-ins / Check-outs</p>
+            </div>
+
+            <div class="bg-white rounded-2xl border border-[#e0d9d0] p-3 shadow-sm">
+              <p class="text-[10px] font-bold text-[#6e655f] uppercase tracking-wide">Ocupação do Mês</p>
+              <p id="kpi-occupancy" class="text-xl font-extrabold text-[#3b3532] mt-1">0%</p>
+              <p id="kpi-nights" class="text-[10px] text-stone-400 mt-0.5">0 noites reservadas</p>
+            </div>
+
+            <!-- Card Receita e Comissão Editável -->
+            <div class="col-span-2 bg-gradient-to-r from-[#3b3532] to-[#2c2725] rounded-2xl p-3.5 text-white shadow-sm border border-[#b89b72]/40 flex items-center justify-between gap-2">
+              <div class="min-w-0">
+                <p class="text-[10px] font-semibold text-[#b89b72] uppercase tracking-wide">Receita Estimada (Reservas)</p>
+                <p id="kpi-revenue" class="text-2xl font-extrabold mt-0.5 text-[#f5f2ee]">R$ 0</p>
+                <div class="flex items-center gap-1.5 mt-1 flex-wrap">
+                  <span id="kpi-commission" class="text-[11px] text-[#ebe6df] font-medium">Comissão (20%): R$ 0</span>
+                  <button type="button" onclick="editDefaultCommission()" class="text-[10px] px-2 py-0.5 rounded-lg bg-white/15 hover:bg-white/25 text-[#b89b72] font-bold transition">Editar %</button>
+                </div>
+              </div>
+              <div class="w-11 h-11 rounded-2xl bg-[#b89b72]/20 border border-[#b89b72]/40 text-[#b89b72] flex items-center justify-center shrink-0">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></svg>
+              </div>
+            </div>
+          </div>
+
+          <!-- Lista de Reservas -->
+          <div class="space-y-2.5">
+            <div class="flex items-center justify-between">
+              <h2 class="text-sm font-extrabold text-[#3b3532]">Próximos Check-ins e Check-outs</h2>
+              <button type="button" onclick="switchSmartTab('calendar')" class="text-[11px] font-bold text-[#b89b72] hover:underline">Ver calendário →</button>
+            </div>
+            <div id="today-bookings-list" class="space-y-2.5"></div>
+          </div>
+        </section>
+
+        <!-- ABA 2: CALENDÁRIO MENSAL -->
+        <section id="smart-tab-calendar" class="hidden space-y-3">
+          <div class="bg-white rounded-2xl border border-[#e0d9d0] p-2.5 shadow-sm flex items-center justify-between gap-2">
+            <button type="button" onclick="changeCalendarMonth(-1)" class="p-2 rounded-xl bg-[#f5f2ee] hover:bg-[#ebe6df] text-[#3b3532] transition" aria-label="Mês anterior">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+            </button>
+            <h2 id="cal-month-label" class="text-sm font-extrabold text-[#3b3532] capitalize">Dezembro 2026</h2>
+            <button type="button" onclick="changeCalendarMonth(1)" class="p-2 rounded-xl bg-[#f5f2ee] hover:bg-[#ebe6df] text-[#3b3532] transition" aria-label="Próximo mês">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+            </button>
+          </div>
+
+          <!-- Filtro de Imóvel -->
+          <div class="bg-white rounded-2xl border border-[#e0d9d0] p-2.5 shadow-sm">
+            <label for="cal-property-select" class="block text-[10px] font-bold text-[#6e655f] uppercase mb-1">Imóvel selecionado</label>
+            <select id="cal-property-select" onchange="renderCalendar()" class="w-full text-xs font-bold text-[#3b3532] bg-[#f5f2ee] border border-[#e0d9d0] rounded-xl px-3 py-2 outline-none"></select>
+          </div>
+
+          <!-- Legenda -->
+          <div class="flex items-center gap-3 overflow-x-auto no-scrollbar text-[10px] font-bold text-[#6e655f] px-0.5">
+            <span class="flex items-center gap-1 shrink-0"><span class="w-2.5 h-2.5 rounded-full bg-rose-500"></span> Airbnb</span>
+            <span class="flex items-center gap-1 shrink-0"><span class="w-2.5 h-2.5 rounded-full bg-blue-600"></span> Booking.com</span>
+            <span class="flex items-center gap-1 shrink-0"><span class="w-2.5 h-2.5 rounded-full bg-purple-600"></span> Vrbo</span>
+            <span class="flex items-center gap-1 shrink-0"><span class="w-2.5 h-2.5 rounded-full bg-emerald-600"></span> Direta</span>
+          </div>
+
+          <!-- Grade Mensal -->
+          <div class="bg-white rounded-2xl border border-[#e0d9d0] p-2.5 shadow-sm">
+            <div class="grid grid-cols-7 gap-1 text-center text-[10px] font-bold text-stone-400 uppercase mb-1.5">
+              <div>Dom</div><div>Seg</div><div>Ter</div><div>Qua</div><div>Qui</div><div>Sex</div><div>Sáb</div>
+            </div>
+            <div id="calendar-days-grid" class="grid grid-cols-7 gap-1"></div>
+          </div>
+
+          <!-- Reservas deste mês -->
+          <div id="calendar-month-bookings" class="space-y-2"></div>
+        </section>
+
+        <!-- ABA 3: CASA PRONTA (GESTÃO) -->
+        <section id="smart-tab-cleaning" class="hidden space-y-3">
+          <div class="bg-[#dfe9e2] border border-[#1f4030]/20 rounded-2xl p-3 flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <div class="w-9 h-9 rounded-xl bg-[#1f4030] text-white flex items-center justify-center shrink-0">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/></svg>
+              </div>
+              <div class="min-w-0">
+                <h2 class="text-xs font-extrabold text-[#1f4030]">Gestão Casa Pronta</h2>
+                <p class="text-[10px] text-[#4e7356] font-medium truncate">Agenda, equipe e repasses</p>
+              </div>
+            </div>
+            <button type="button" onclick="openNewCleaningModal()" class="inline-flex items-center gap-1 px-2.5 py-2 rounded-xl bg-[#1f4030] text-white text-[10px] font-bold shrink-0 shadow-sm active:scale-95">
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+              <span>Limpeza</span>
+            </button>
+          </div>
+
+          <!-- Sub-abas Casa Pronta -->
+          <div class="bg-[#cddbd2]/70 p-1 rounded-2xl grid grid-cols-3 gap-1">
+            <button type="button" onclick="switchCleaningSubTab('agenda')" id="cp-sub-agenda" class="py-1.5 rounded-xl text-[11px] font-bold transition bg-white text-[#1f4030] shadow-sm">Agenda</button>
+            <button type="button" onclick="switchCleaningSubTab('team')" id="cp-sub-team" class="py-1.5 rounded-xl text-[11px] font-bold transition text-[#1f4030]/70">Equipe</button>
+            <button type="button" onclick="switchCleaningSubTab('finance')" id="cp-sub-finance" class="py-1.5 rounded-xl text-[11px] font-bold transition text-[#1f4030]/70">Financeiro</button>
+          </div>
+
+          <!-- Sub-aba Agenda -->
+          <div id="cp-view-agenda" class="space-y-2.5">
+            <div id="smart-cleaning-list" class="space-y-2.5"></div>
+          </div>
+
+          <!-- Sub-aba Equipe -->
+          <div id="cp-view-team" class="hidden space-y-2.5">
+            <div class="flex items-center justify-between px-0.5">
+              <div>
+                <h3 class="text-xs font-extrabold text-[#1f4030]">Profissionais</h3>
+                <p class="text-[10px] text-stone-500">Nome, telefone e valor da diária</p>
+              </div>
+              <button type="button" onclick="openNewTeamModal()" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-[#1f4030] text-white text-[10px] font-bold shadow-sm">
+                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+                <span>Profissional</span>
+              </button>
+            </div>
+            <div id="cp-team-list" class="space-y-2.5"></div>
+          </div>
+
+          <!-- Sub-aba Financeiro -->
+          <div id="cp-view-finance" class="hidden space-y-3">
+            <div class="grid grid-cols-3 gap-2">
+              <div class="bg-white rounded-2xl border border-[#cddbd2] p-2.5 shadow-sm">
+                <p class="text-[9px] font-bold text-stone-500 uppercase">Total Cobrado</p>
+                <p id="cp-fin-total" class="text-sm font-extrabold text-[#1f4030] mt-1">R$ 0</p>
+              </div>
+              <div class="bg-sky-50 rounded-2xl border border-sky-200 p-2.5 shadow-sm">
+                <p class="text-[9px] font-bold text-sky-700 uppercase">Repasse</p>
+                <p id="cp-fin-payout" class="text-sm font-extrabold text-sky-800 mt-1">R$ 0</p>
+              </div>
+              <div class="bg-emerald-50 rounded-2xl border border-emerald-200 p-2.5 shadow-sm">
+                <p class="text-[9px] font-bold text-emerald-700 uppercase">Saldo/Com.</p>
+                <p id="cp-fin-margin" class="text-sm font-extrabold text-emerald-800 mt-1">R$ 0</p>
+              </div>
+            </div>
+            <div id="cp-fin-breakdown" class="space-y-2"></div>
+          </div>
+        </section>
+
+        <!-- ABA 4: iCAL & IMÓVEIS -->
+        <section id="smart-tab-ical" class="hidden space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <h2 class="text-sm font-extrabold text-[#3b3532]">Imóveis &amp; Links iCal</h2>
+              <p class="text-[11px] text-[#6e655f]">Links de calendário e pasta do imóvel</p>
+            </div>
+            <button type="button" onclick="openPropertyModal()" class="inline-flex items-center gap-1 px-3 py-2 rounded-xl bg-[#3b3532] text-[#b89b72] text-[11px] font-bold shadow-sm active:scale-95">
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+              <span>Novo Imóvel</span>
+            </button>
+          </div>
+          <div id="ical-properties-list" class="space-y-3"></div>
+        </section>
+
+      </div>
+
+      <!-- ===================================== -->
+      <!-- MODO 2: EQUIPE CASA PRONTA            -->
+      <!-- ===================================== -->
+      <div id="mode-pronta-container" class="hidden space-y-3.5">
+        <div class="bg-white rounded-2xl border border-[#1f4030]/20 p-3 shadow-sm flex items-center justify-between">
+          <div>
+            <h2 class="text-sm font-extrabold text-[#1f4030]">Agenda de Limpezas</h2>
+            <p class="text-[11px] text-[#4e7356]">Marque o checklist e finalize a ordem</p>
+          </div>
+          <span id="pronta-pending-pill" class="px-2.5 py-1 rounded-full bg-[#dfe9e2] text-[#1f4030] text-[10px] font-bold">0 pendentes</span>
+        </div>
+        <div id="pronta-cards-list" class="space-y-3.5"></div>
+      </div>
+
+    </main>
+
+    <!-- BARRA DE NAVEGAÇÃO INFERIOR FIXA (SMART STAYS) -->
+    <nav id="bottom-nav-smart" class="sticky bottom-0 z-30 bg-white border-t border-[#e0d9d0] px-1 pt-1.5 pb-2.5 grid grid-cols-5 items-end">
+      <button type="button" onclick="switchSmartTab('today')" id="nav-smart-today" class="flex flex-col items-center gap-0.5 py-1 text-[#3b3532] font-bold transition">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        <span class="text-[9px]">Hoje</span>
+      </button>
+
+      <button type="button" onclick="switchSmartTab('calendar')" id="nav-smart-calendar" class="flex flex-col items-center gap-0.5 py-1 text-stone-400 font-medium transition">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="4" rx="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/></svg>
+        <span class="text-[9px]">Calendário</span>
+      </button>
+
+      <!-- Botão Central + Nova -->
+      <div class="flex flex-col items-center justify-center -mt-5">
+        <button type="button" id="btn-center-new" onclick="openNewBookingModal()" class="w-12 h-12 rounded-2xl bg-[#3b3532] text-[#b89b72] shadow-lg flex items-center justify-center border-4 border-white active:scale-95 transition" aria-label="Nova Reserva">
+          <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+        </button>
+        <span id="label-center-new" class="text-[9px] font-bold text-[#3b3532] mt-0.5">Nova</span>
+      </div>
+
+      <button type="button" onclick="switchSmartTab('cleaning')" id="nav-smart-cleaning" class="relative flex flex-col items-center gap-0.5 py-1 text-stone-400 font-medium transition">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/></svg>
+        <span class="text-[9px]">Casa Pronta</span>
+        <span id="nav-cleaning-dot" class="hidden absolute top-0 right-2 w-4 h-4 rounded-full bg-amber-500 text-white text-[9px] font-bold items-center justify-center">0</span>
+      </button>
+
+      <button type="button" onclick="switchSmartTab('ical')" id="nav-smart-ical" class="flex flex-col items-center gap-0.5 py-1 text-stone-400 font-medium transition">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+        <span class="text-[9px]">iCal &amp; Imóveis</span>
+      </button>
+    </nav>
+
+    <!-- BARRA INFERIOR (EQUIPE CASA PRONTA) -->
+    <nav id="bottom-nav-pronta" class="hidden sticky bottom-0 z-30 bg-white border-t border-[#cddbd2] px-4 pt-2.5 pb-3 items-center justify-center">
+      <div class="flex items-center gap-2 text-[#1f4030] font-bold text-xs">
+        <svg class="w-4 h-4 text-[#4e7356]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect width="8" height="4" x="8" y="2" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/></svg>
+        <span>Visão Simplificada • Equipe Casa Pronta</span>
+      </div>
+    </nav>
+
+    <!-- ===================================== -->
+    <!-- MODAIS                                -->
+    <!-- ===================================== -->
+
+    <!-- MODAL: + NOVA RESERVA -->
+    <div id="modal-new-booking" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-black/55 backdrop-blur-sm">
+      <div class="bg-white w-full sm:max-w-[440px] max-h-[92vh] overflow-y-auto rounded-t-3xl sm:rounded-3xl shadow-2xl">
+        <div class="px-4 py-3.5 border-b border-[#e0d9d0] flex items-center justify-between bg-[#f5f2ee] sticky top-0 z-10">
+          <h3 class="text-sm font-extrabold text-[#3b3532]">Nova Reserva</h3>
+          <button type="button" onclick="closeModal('modal-new-booking')" class="p-1.5 rounded-full hover:bg-black/10 text-[#3b3532]" aria-label="Fechar">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+          </button>
+        </div>
+
+        <form onsubmit="handleCreateBooking(event)" class="p-4 space-y-3 text-xs">
+          <div>
+            <label class="block font-bold text-[#3b3532] mb-1">Imóvel</label>
+            <select id="nb-property" required class="w-full border border-[#d1c9be] rounded-xl px-3 py-2.5 bg-white outline-none"></select>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2.5">
+            <div>
+              <label class="block font-bold text-[#3b3532] mb-1">Plataforma</label>
+              <select id="nb-channel" class="w-full border border-[#d1c9be] rounded-xl px-3 py-2.5 bg-white outline-none">
+                <option value="airbnb">Airbnb</option>
+                <option value="booking">Booking.com</option>
+                <option value="vrbo">Vrbo</option>
+                <option value="direta">Direta / WhatsApp</option>
+              </select>
+            </div>
+            <div>
+              <label class="block font-bold text-[#3b3532] mb-1">Valor Total (R$)</label>
+              <input type="number" id="nb-total" min="0" step="0.01" placeholder="Ex: 1800" required class="w-full border border-[#d1c9be] rounded-xl px-3 py-2.5 outline-none" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2.5">
+            <div>
+              <label class="block font-bold text-[#3b3532] mb-1">Hóspede</label>
+              <input type="text" id="nb-guest" required placeholder="Nome completo" class="w-full border border-[#d1c9be] rounded-xl px-3 py-2.5 outline-none" />
+            </div>
+            <div>
+              <label class="block font-bold text-[#3b3532] mb-1">WhatsApp</label>
+              <input type="tel" id="nb-phone" placeholder="5548999999999" class="w-full border border-[#d1c9be] rounded-xl px-3 py-2.5 outline-none" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2.5">
+            <div>
+              <label class="block font-bold text-[#3b3532] mb-1">Check-in</label>
+              <input type="date" id="nb-checkin" required class="w-full border border-[#d1c9be] rounded-xl px-3 py-2.5 outline-none" />
+            </div>
+            <div>
+              <label class="block font-bold text-[#3b3532] mb-1">Check-out</label>
+              <input type="date" id="nb-checkout" required class="w-full border border-[#d1c9be] rounded-xl px-3 py-2.5 outline-none" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2.5">
+            <div>
+              <label class="block font-bold text-[#3b3532] mb-1">Comissão Smart Stays (%)</label>
+              <input type="number" id="nb-commission" min="0" max="100" step="1" value="20" class="w-full border border-[#d1c9be] rounded-xl px-3 py-2.5 outline-none" />
+            </div>
+            <div>
+              <label class="block font-bold text-[#1f4030] mb-1">Repasse Limpeza (R$)</label>
+              <input type="number" id="nb-cleaning-fee" min="0" step="1" value="180" class="w-full border border-[#cddbd2] rounded-xl px-3 py-2.5 outline-none" />
+            </div>
+          </div>
+
+          <div>
+            <label class="block font-bold text-[#3b3532] mb-1">Observações</label>
+            <textarea id="nb-notes" rows="2" placeholder="Horário previsto, pets, berço, etc." class="w-full border border-[#d1c9be] rounded-xl px-3 py-2 outline-none"></textarea>
+          </div>
+
+          <div id="nb-error" class="hidden text-rose-600 font-bold text-[11px] bg-rose-50 border border-rose-200 rounded-xl p-2"></div>
+
+          <button type="submit" class="w-full py-3 rounded-xl bg-[#3b3532] text-[#b89b72] font-bold shadow-md active:scale-95 transition">
+            Salvar Reserva &amp; Criar Ordem de Limpeza
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <!-- MODAL: DETALHES DA RESERVA & WHATSAPP -->
+    <div id="modal-booking-details" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-black/55 backdrop-blur-sm">
+      <div class="bg-white w-full sm:max-w-[440px] max-h-[92vh] overflow-y-auto rounded-t-3xl sm:rounded-3xl shadow-2xl">
+        <div id="bd-header" class="p-4 text-white flex items-start justify-between sticky top-0 z-10 bg-[#3b3532]">
+          <div>
+            <span id="bd-channel" class="inline-block px-2 py-0.5 rounded-full bg-white/20 text-[10px] font-bold uppercase tracking-wider">Airbnb</span>
+            <h3 id="bd-guest" class="text-lg font-extrabold mt-1">Hóspede</h3>
+            <p id="bd-phone" class="text-[11px] opacity-90"></p>
+          </div>
+          <button type="button" onclick="closeModal('modal-booking-details')" class="p-1.5 rounded-full bg-white/15 hover:bg-white/25" aria-label="Fechar">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+          </button>
+        </div>
+
+        <div class="p-4 space-y-3.5 text-xs">
+          <div>
+            <p class="text-[10px] font-bold text-stone-400 uppercase">Imóvel &amp; Endereço</p>
+            <p id="bd-property" class="font-bold text-[#3b3532] text-sm mt-0.5"></p>
+            <p id="bd-address" class="text-[11px] text-stone-500 mt-0.5"></p>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2.5 bg-[#f5f2ee] p-3 rounded-2xl border border-[#e0d9d0]">
+            <div>
+              <p class="text-[10px] font-bold text-[#6e655f] uppercase">Check-in</p>
+              <p id="bd-checkin" class="font-extrabold text-[#3b3532] text-sm mt-0.5"></p>
+            </div>
+            <div>
+              <p class="text-[10px] font-bold text-[#6e655f] uppercase">Check-out</p>
+              <p id="bd-checkout" class="font-extrabold text-[#3b3532] text-sm mt-0.5"></p>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-3 gap-2 text-center">
+            <div class="p-2.5 rounded-xl bg-stone-50 border border-stone-200">
+              <p class="text-[9px] font-bold text-stone-500 uppercase">Valor Total</p>
+              <p id="bd-total" class="text-xs font-extrabold text-stone-900 mt-0.5"></p>
+            </div>
+            <div class="p-2.5 rounded-xl bg-[#ebe6df] border border-[#b89b72]/40">
+              <p id="bd-comm-label" class="text-[9px] font-bold text-[#3b3532] uppercase">Comissão</p>
+              <p id="bd-comm-val" class="text-xs font-extrabold text-[#3b3532] mt-0.5"></p>
+            </div>
+            <div class="p-2.5 rounded-xl bg-sky-50 border border-sky-200">
+              <p class="text-[9px] font-bold text-sky-700 uppercase">Proprietário</p>
+              <p id="bd-owner-val" class="text-xs font-extrabold text-sky-800 mt-0.5"></p>
+            </div>
+          </div>
+
+          <div id="bd-notes-wrap" class="hidden bg-amber-50 border border-amber-200 rounded-xl p-2.5 text-[11px] text-amber-900"></div>
+
+          <!-- Mensagens prontas WhatsApp -->
+          <div class="bg-emerald-50/80 border border-emerald-200 rounded-2xl p-3 space-y-2">
+            <p class="text-[11px] font-extrabold text-emerald-900 flex items-center gap-1.5">
+              <svg class="w-4 h-4 text-emerald-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>
+              Mensagens Prontas no WhatsApp
+            </p>
+            <div id="bd-whatsapp-buttons" class="space-y-2"></div>
+          </div>
+
+          <div class="flex items-center justify-between pt-2 border-t border-stone-100">
+            <button type="button" onclick="confirmDeleteBooking()" class="px-3.5 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-bold flex items-center gap-1.5">
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg>
+              <span>Excluir Reserva</span>
+            </button>
+            <button type="button" onclick="closeModal('modal-booking-details')" class="px-5 py-2 rounded-xl bg-[#3b3532] text-[#f5f2ee] text-xs font-bold">Fechar</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MODAL: ADICIONAR / EDITAR IMÓVEL & iCAL -->
+    <div id="modal-property" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-black/55 backdrop-blur-sm">
+      <div class="bg-white w-full sm:max-w-[440px] max-h-[92vh] overflow-y-auto rounded-t-3xl sm:rounded-3xl shadow-2xl">
+        <div class="px-4 py-3.5 border-b border-[#e0d9d0] flex items-center justify-between bg-[#f5f2ee] sticky top-0 z-10">
+          <h3 id="mp-title" class="text-sm font-extrabold text-[#3b3532]">Editar Imóvel</h3>
+          <button type="button" onclick="closeModal('modal-property')" class="p-1.5 rounded-full hover:bg-black/10 text-[#3b3532]">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+          </button>
+        </div>
+        <form onsubmit="handleSaveProperty(event)" class="p-4 space-y-3 text-xs">
+          <input type="hidden" id="mp-id" />
+          <div>
+            <label class="block font-bold text-[#3b3532] mb-1">Nome do Imóvel</label>
+            <input type="text" id="mp-name" required class="w-full border border-[#d1c9be] rounded-xl px-3 py-2 outline-none" />
+          </div>
+          <div>
+            <label class="block font-bold text-[#3b3532] mb-1">Endereço Completo</label>
+            <input type="text" id="mp-address" required class="w-full border border-[#d1c9be] rounded-xl px-3 py-2 outline-none" />
+          </div>
+
+          <div class="bg-[#f5f2ee] rounded-2xl p-3 space-y-2 border border-[#e0d9d0]">
+            <p class="font-extrabold text-[#3b3532] text-[11px]">Links iCal de Sincronização (.ics)</p>
+            <div>
+              <label class="block text-[10px] font-bold text-rose-700 mb-0.5">Airbnb (iCal)</label>
+              <input type="url" id="mp-ical-airbnb" placeholder="https://www.airbnb.com.br/calendar/ical/..." class="w-full border border-[#d1c9be] rounded-lg px-2.5 py-1.5 bg-white text-[11px] outline-none" />
+            </div>
+            <div>
+              <label class="block text-[10px] font-bold text-blue-700 mb-0.5">Booking.com (iCal)</label>
+              <input type="url" id="mp-ical-booking" placeholder="https://admin.booking.com/hotel/hoteladmin/ical.html?..." class="w-full border border-[#d1c9be] rounded-lg px-2.5 py-1.5 bg-white text-[11px] outline-none" />
+            </div>
+            <div>
+              <label class="block text-[10px] font-bold text-purple-700 mb-0.5">Vrbo (iCal)</label>
+              <input type="url" id="mp-ical-vrbo" placeholder="https://www.vrbo.com/icalendar/..." class="w-full border border-[#d1c9be] rounded-lg px-2.5 py-1.5 bg-white text-[11px] outline-none" />
+            </div>
+            <div>
+              <label class="block text-[10px] font-bold text-emerald-700 mb-0.5">Direta / Google Agenda</label>
+              <input type="url" id="mp-ical-direta" placeholder="Link do calendário direto" class="w-full border border-[#d1c9be] rounded-lg px-2.5 py-1.5 bg-white text-[11px] outline-none" />
+            </div>
+          </div>
+
+          <div class="bg-stone-50 rounded-2xl p-3 space-y-2 border border-stone-200">
+            <p class="font-extrabold text-[#3b3532] text-[11px]">Pasta do Imóvel</p>
+            <div>
+              <label class="block text-[10px] font-bold text-stone-600 mb-0.5">Link do Drive / Fotos</label>
+              <input type="url" id="mp-drive" placeholder="https://drive.google.com/..." class="w-full border border-stone-300 rounded-lg px-2.5 py-1.5 bg-white text-[11px] outline-none" />
+            </div>
+            <div>
+              <label class="block text-[10px] font-bold text-stone-600 mb-0.5">Descrição do Anúncio</label>
+              <textarea id="mp-desc" rows="2" class="w-full border border-stone-300 rounded-lg px-2.5 py-1.5 bg-white text-[11px] outline-none"></textarea>
+            </div>
+            <div>
+              <label class="block text-[10px] font-bold text-stone-600 mb-0.5">Notas (Wi-Fi, fechadura, dicas)</label>
+              <textarea id="mp-notes" rows="2" class="w-full border border-stone-300 rounded-lg px-2.5 py-1.5 bg-white text-[11px] outline-none"></textarea>
+            </div>
+          </div>
+
+          <button type="submit" class="w-full py-3 rounded-xl bg-[#3b3532] text-[#b89b72] font-bold shadow-md">Salvar Imóvel</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- MODAL: NOVA LIMPEZA AVULSA -->
+    <div id="modal-new-cleaning" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-black/55 backdrop-blur-sm">
+      <div class="bg-white w-full sm:max-w-[420px] rounded-t-3xl sm:rounded-3xl shadow-2xl overflow-hidden">
+        <div class="px-4 py-3.5 bg-[#1f4030] text-white flex items-center justify-between">
+          <h3 class="text-sm font-extrabold">Nova Ordem de Limpeza</h3>
+          <button type="button" onclick="closeModal('modal-new-cleaning')" class="p-1.5 rounded-full bg-white/15">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+          </button>
+        </div>
+        <form onsubmit="handleCreateCleaning(event)" class="p-4 space-y-3 text-xs">
+          <div>
+            <label class="block font-bold text-[#1f4030] mb-1">Imóvel</label>
+            <select id="nc-property" class="w-full border border-[#cddbd2] rounded-xl px-3 py-2 bg-white outline-none"></select>
+          </div>
+          <div class="grid grid-cols-2 gap-2.5">
+            <div>
+              <label class="block font-bold text-[#1f4030] mb-1">Data</label>
+              <input type="date" id="nc-date" required class="w-full border border-[#cddbd2] rounded-xl px-3 py-2 outline-none" />
+            </div>
+            <div>
+              <label class="block font-bold text-[#1f4030] mb-1">Profissional</label>
+              <select id="nc-cleaner" class="w-full border border-[#cddbd2] rounded-xl px-3 py-2 bg-white outline-none"></select>
+            </div>
+          </div>
+          <div class="grid grid-cols-2 gap-2.5">
+            <div>
+              <label class="block font-bold text-[#1f4030] mb-1">Valor Cobrado (R$)</label>
+              <input type="number" id="nc-total" min="0" value="250" required class="w-full border border-[#cddbd2] rounded-xl px-3 py-2 outline-none" />
+            </div>
+            <div>
+              <label class="block font-bold text-[#1f4030] mb-1">Repasse Equipe (R$)</label>
+              <input type="number" id="nc-payout" min="0" value="180" required class="w-full border border-[#cddbd2] rounded-xl px-3 py-2 outline-none" />
+            </div>
+          </div>
+          <div>
+            <label class="block font-bold text-[#1f4030] mb-1">Observações</label>
+            <input type="text" id="nc-notes" placeholder="Ex: Levar kit completo, foco na cozinha" class="w-full border border-[#cddbd2] rounded-xl px-3 py-2 outline-none" />
+          </div>
+          <button type="submit" class="w-full py-3 rounded-xl bg-[#1f4030] text-white font-bold shadow-md">Agendar Limpeza</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- MODAL: NOVA PROFISSIONAL -->
+    <div id="modal-new-team" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-black/55 backdrop-blur-sm">
+      <div class="bg-white w-full sm:max-w-[420px] rounded-t-3xl sm:rounded-3xl shadow-2xl overflow-hidden">
+        <div class="px-4 py-3.5 bg-[#1f4030] text-white flex items-center justify-between">
+          <h3 class="text-sm font-extrabold">Adicionar Profissional</h3>
+          <button type="button" onclick="closeModal('modal-new-team')" class="p-1.5 rounded-full bg-white/15">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+          </button>
+        </div>
+        <form onsubmit="handleCreateTeam(event)" class="p-4 space-y-3 text-xs">
+          <div>
+            <label class="block font-bold text-[#1f4030] mb-1">Nome Completo</label>
+            <input type="text" id="tm-name" required placeholder="Nome da profissional" class="w-full border border-[#cddbd2] rounded-xl px-3 py-2 outline-none" />
+          </div>
+          <div class="grid grid-cols-2 gap-2.5">
+            <div>
+              <label class="block font-bold text-[#1f4030] mb-1">Telefone / WhatsApp</label>
+              <input type="tel" id="tm-phone" required placeholder="5548999999999" class="w-full border border-[#cddbd2] rounded-xl px-3 py-2 outline-none" />
+            </div>
+            <div>
+              <label class="block font-bold text-[#1f4030] mb-1">Diária (R$)</label>
+              <input type="number" id="tm-rate" min="0" value="180" required class="w-full border border-[#cddbd2] rounded-xl px-3 py-2 outline-none" />
+            </div>
+          </div>
+          <button type="submit" class="w-full py-3 rounded-xl bg-[#1f4030] text-white font-bold shadow-md">Salvar Profissional</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- MODAL DE CONFIRMAÇÃO CUSTOMIZADO (sem alert/confirm nativo) -->
+    <div id="modal-confirm" class="fixed inset-0 z-[70] hidden items-center justify-center bg-black/60 backdrop-blur-sm p-4">
+      <div class="bg-white w-full max-w-[320px] rounded-3xl p-5 shadow-2xl space-y-4 text-center">
+        <div class="w-11 h-11 rounded-2xl bg-rose-100 text-rose-600 flex items-center justify-center mx-auto">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg>
+        </div>
+        <div>
+          <h3 id="confirm-title" class="text-sm font-extrabold text-stone-900">Confirmar exclusão?</h3>
+          <p id="confirm-text" class="text-xs text-stone-500 mt-1">Essa ação não pode ser desfeita.</p>
+        </div>
+        <div class="grid grid-cols-2 gap-2">
+          <button type="button" onclick="closeModal('modal-confirm')" class="py-2.5 rounded-xl bg-stone-100 text-stone-700 text-xs font-bold">Cancelar</button>
+          <button type="button" id="confirm-ok-btn" class="py-2.5 rounded-xl bg-rose-600 text-white text-xs font-bold">Excluir</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- MODAL: EDITAR COMISSÃO PADRÃO -->
+    <div id="modal-commission" class="fixed inset-0 z-[70] hidden items-center justify-center bg-black/60 backdrop-blur-sm p-4">
+      <div class="bg-white w-full max-w-[320px] rounded-3xl p-5 shadow-2xl space-y-4">
+        <h3 class="text-sm font-extrabold text-[#3b3532] text-center">Comissão Padrão Smart Stays</h3>
+        <div class="flex items-center gap-2 justify-center">
+          <input type="number" id="default-comm-input" min="0" max="100" step="1" class="w-24 text-center text-lg font-extrabold border border-[#d1c9be] rounded-xl py-2 outline-none" />
+          <span class="text-lg font-extrabold text-[#3b3532]">%</span>
+        </div>
+        <div class="grid grid-cols-2 gap-2">
+          <button type="button" onclick="closeModal('modal-commission')" class="py-2.5 rounded-xl bg-stone-100 text-stone-700 text-xs font-bold">Cancelar</button>
+          <button type="button" onclick="saveDefaultCommission()" class="py-2.5 rounded-xl bg-[#3b3532] text-[#b89b72] text-xs font-bold">Salvar</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- TOAST FLUTUANTE -->
+    <div id="toast" class="fixed top-16 left-1/2 -translate-x-1/2 z-[80] hidden items-center gap-2 bg-[#2c2725] text-[#f5f2ee] text-xs font-semibold px-4 py-2.5 rounded-full shadow-xl border border-[#b89b72]/40 whitespace-nowrap">
+      <svg class="w-4 h-4 text-[#b89b72]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>
+      <span id="toast-msg">Salvo!</span>
+    </div>
+
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const STORAGE_KEY = 'smart_stays_casa_pronta_v2';
+
+      const CHANNELS = {
+        airbnb: { label: 'Airbnb', badge: 'bg-rose-100 text-rose-700', dot: 'bg-rose-500', header: 'bg-rose-600' },
+        booking: { label: 'Booking.com', badge: 'bg-blue-100 text-blue-700', dot: 'bg-blue-600', header: 'bg-blue-600' },
+        vrbo: { label: 'Vrbo', badge: 'bg-purple-100 text-purple-700', dot: 'bg-purple-600', header: 'bg-purple-600' },
+        direta: { label: 'Direta', badge: 'bg-emerald-100 text-emerald-700', dot: 'bg-emerald-600', header: 'bg-emerald-600' }
+      };
+
+      const DEFAULT_CHECKLIST = [
+        'Trocar roupa de cama e toalhas',
+        'Higienizar banheiros e box',
+        'Limpar cozinha, fogão e geladeira',
+        'Varrer/aspirar e passar pano',
+        'Retirar lixo e conferir fechadura'
+      ];
+
+      function todayISO() {
+        const d = new Date();
+        return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+      }
+
+      const TODAY = todayISO();
+      let currentMode = 'smart';
+      let currentSmartTab = 'today';
+      let currentCleaningSub = 'agenda';
+      let calYear = new Date().getFullYear();
+      let calMonth = new Date().getMonth();
+      let activeBookingId = null;
+
+      // Estado inicial LIMPO: 0 reservas, 0 limpezas, 0 profissionais, 1 imóvel real
+      let state = {
+        defaultCommissionPct: 20,
+        properties: [
+          {
+            id: 'prop-magalhaes',
+            name: 'Sobrado 2 Suítes - Praia dos Magalhães (Governador Celso Ramos)',
+            address: 'Praia dos Magalhães, Governador Celso Ramos - SC',
+            notes: 'Wi-Fi, fechadura eletrônica e dicas locais podem ser editados aqui.',
+            driveLink: '',
+            description: 'Sobrado 2 suítes completo em Governador Celso Ramos, SC.',
+            icals: {
+              airbnb: '',
+              booking: '',
+              vrbo: '',
+              direta: ''
+            }
+          }
+        ],
+        bookings: [],
+        cleanings: [],
+        team: []
+      };
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return;
+          const parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') {
+            state.defaultCommissionPct = Number(parsed.defaultCommissionPct) >= 0 ? Number(parsed.defaultCommissionPct) : 20;
+            state.properties = Array.isArray(parsed.properties) && parsed.properties.length > 0 ? parsed.properties : state.properties;
+            state.bookings = Array.isArray(parsed.bookings) ? parsed.bookings : [];
+            state.cleanings = Array.isArray(parsed.cleanings) ? parsed.cleanings : [];
+            state.team = Array.isArray(parsed.team) ? parsed.team : [];
+          }
+        } catch (err) {
+          console.warn('Erro ao carregar dados salvos:', err);
+        }
+      }
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (err) {
+          console.warn('Erro ao salvar dados:', err);
+        }
+      }
+
+      // Utilitários seguros
+      function esc(str) {
+        return String(str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function formatMoney(v) {
+        return Number(v || 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL', maximumFractionDigits: 0 });
+      }
+
+      function formatShortDate(iso) {
+        if (!iso || iso.indexOf('-') === -1) return iso || '';
+        const p = iso.split('-');
+        return p[2] + '/' + p[1];
+      }
+
+      function formatFullDate(iso) {
+        if (!iso || iso.indexOf('-') === -1) return iso || '';
+        const p = iso.split('-');
+        return p[2] + '/' + p[1] + '/' + p[0];
+      }
+
+      function nightsBetween(startIso, endIso) {
+        const s = new Date(startIso + 'T00:00:00');
+        const e = new Date(endIso + 'T00:00:00');
+        return Math.max(0, Math.round((e - s) / 86400000));
+      }
+
+      function showToast(msg) {
+        const t = document.getElementById('toast');
+        document.getElementById('toast-msg').textContent = msg;
+        t.classList.remove('hidden');
+        t.classList.add('flex');
+        clearTimeout(window.__toastTimer);
+        window.__toastTimer = setTimeout(function () {
+          t.classList.add('hidden');
+          t.classList.remove('flex');
+        }, 2300);
+      }
+
+      function copyText(text, successMsg) {
+        if (!text) {
+          showToast('Nenhum link cadastrado para copiar.');
+          return;
+        }
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+          showToast(successMsg || 'Copiado!');
+        } catch (e) {
+          showToast('Selecione e copie manualmente.');
+        }
+        document.body.removeChild(ta);
+      }
+
+      function openModal(id) {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.classList.remove('hidden');
+        el.classList.add('flex');
+      }
+
+      function closeModal(id) {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.classList.add('hidden');
+        el.classList.remove('flex');
+      }
+
+      function askConfirm(title, text, onConfirm) {
+        document.getElementById('confirm-title').textContent = title;
+        document.getElementById('confirm-text').textContent = text;
+        const btn = document.getElementById('confirm-ok-btn');
+        btn.onclick = function () {
+          closeModal('modal-confirm');
+          if (typeof onConfirm === 'function') onConfirm();
+        };
+        openModal('modal-confirm');
+      }
+
+      // Tema dinâmico
+      function applyTheme() {
+        const shell = document.getElementById('app-shell');
+        const logoSmart = document.getElementById('logo-smart-stays');
+        const logoPronta = document.getElementById('logo-casa-pronta');
+        const dot = document.getElementById('header-dot');
+        const centerBtn = document.getElementById('btn-center-new');
+        const centerLabel = document.getElementById('label-center-new');
+
+        const isPronta = currentMode === 'pronta' || currentSmartTab === 'cleaning';
+        if (isPronta) {
+          shell.setAttribute('data-theme', 'pronta');
+          logoSmart.classList.add('hidden');
+          logoPronta.classList.remove('hidden');
+          logoPronta.classList.add('flex');
+          dot.className = 'w-1.5 h-1.5 rounded-full bg-[#4e7356]';
+          centerBtn.className = 'w-12 h-12 rounded-2xl bg-[#1f4030] text-white shadow-lg flex items-center justify-center border-4 border-white active:scale-95 transition';
+          centerLabel.className = 'text-[9px] font-bold text-[#1f4030] mt-0.5';
+        } else {
+          shell.setAttribute('data-theme', 'smart');
+          logoSmart.classList.remove('hidden');
+          logoPronta.classList.add('hidden');
+          logoPronta.classList.remove('flex');
+          dot.className = 'w-1.5 h-1.5 rounded-full bg-[#b89b72]';
+          centerBtn.className = 'w-12 h-12 rounded-2xl bg-[#3b3532] text-[#b89b72] shadow-lg flex items-center justify-center border-4 border-white active:scale-95 transition';
+          centerLabel.className = 'text-[9px] font-bold text-[#3b3532] mt-0.5';
+        }
+      }
+
+      // Alternar entre Gestão Smart Stays e Equipe Casa Pronta
+      window.switchMode = function (mode) {
+        currentMode = mode;
+        const btnSmart = document.getElementById('mode-btn-smart');
+        const btnPronta = document.getElementById('mode-btn-pronta');
+        if (mode === 'smart') {
+          btnSmart.className = 'flex-1 py-2 px-2 rounded-xl text-[11px] font-bold transition flex items-center justify-center gap-1.5 bg-[#f5f2ee] text-[#3b3532] shadow-sm';
+          btnPronta.className = 'flex-1 py-2 px-2 rounded-xl text-[11px] font-bold transition flex items-center justify-center gap-1.5 text-white/90 hover:text-white';
+          document.getElementById('mode-smart-container').classList.remove('hidden');
+          document.getElementById('mode-pronta-container').classList.add('hidden');
+          document.getElementById('bottom-nav-smart').classList.remove('hidden');
+          document.getElementById('bottom-nav-pronta').classList.add('hidden');
+          document.getElementById('bottom-nav-pronta').classList.remove('flex');
+        } else {
+          btnPronta.className = 'flex-1 py-2 px-2 rounded-xl text-[11px] font-bold transition flex items-center justify-center gap-1.5 bg-[#eef4f0] text-[#1f4030] shadow-sm';
+          btnSmart.className = 'flex-1 py-2 px-2 rounded-xl text-[11px] font-bold transition flex items-center justify-center gap-1.5 text-white/90 hover:text-white';
+          document.getElementById('mode-smart-container').classList.add('hidden');
+          document.getElementById('mode-pronta-container').classList.remove('hidden');
+          document.getElementById('bottom-nav-smart').classList.add('hidden');
+          document.getElementById('bottom-nav-pronta').classList.remove('hidden');
+          document.getElementById('bottom-nav-pronta').classList.add('flex');
+        }
+        applyTheme();
+        renderAll();
+      };
+
+      window.switchSmartTab = function (tab) {
+        currentSmartTab = tab;
+        ['today', 'calendar', 'cleaning', 'ical'].forEach(function (t) {
+          document.getElementById('smart-tab-' + t).classList.toggle('hidden', t !== tab);
+          const nav = document.getElementById('nav-smart-' + t);
+          nav.classList.remove('text-[#3b3532]', 'text-[#1f4030]', 'font-bold', 'text-stone-400', 'font-medium');
+          if (t === tab) {
+            nav.classList.add(tab === 'cleaning' ? 'text-[#1f4030]' : 'text-[#3b3532]', 'font-bold');
+          } else {
+            nav.classList.add('text-stone-400', 'font-medium');
+          }
+        });
+        applyTheme();
+        renderAll();
+      };
+
+      window.switchCleaningSubTab = function (sub) {
+        currentCleaningSub = sub;
+        ['agenda', 'team', 'finance'].forEach(function (s) {
+          document.getElementById('cp-view-' + s).classList.toggle('hidden', s !== sub);
+          const btn = document.getElementById('cp-sub-' + s);
+          btn.className = s === sub
+            ? 'py-1.5 rounded-xl text-[11px] font-bold transition bg-white text-[#1f4030] shadow-sm'
+            : 'py-1.5 rounded-xl text-[11px] font-bold transition text-[#1f4030]/70';
+        });
+      };
+
+      window.editDefaultCommission = function () {
+        document.getElementById('default-comm-input').value = state.defaultCommissionPct;
+        openModal('modal-commission');
+      };
+
+      window.saveDefaultCommission = function () {
+        const v = Number(document.getElementById('default-comm-input').value);
+        if (!isNaN(v) && v >= 0 && v <= 100) {
+          state.defaultCommissionPct = v;
+          saveState();
+          closeModal('modal-commission');
+          renderToday();
+          showToast('Comissão padrão atualizada para ' + v + '%');
+        }
+      };
+
+      // Render: HOJE
+      function renderToday() {
+        const checkins = state.bookings.filter(b => b.checkIn === TODAY).length;
+        const checkouts = state.bookings.filter(b => b.checkOut === TODAY).length;
+        const totalRev = state.bookings.reduce((s, b) => s + Number(b.total || 0), 0);
+        const totalComm = state.bookings.reduce((s, b) => s + (Number(b.total || 0) * (Number(b.commissionPct != null ? b.commissionPct : state.defaultCommissionPct) / 100)), 0);
+        const totalNights = state.bookings.reduce((s, b) => s + nightsBetween(b.checkIn, b.checkOut), 0);
+        const occ = state.bookings.length === 0 ? 0 : Math.min(100, Math.round((totalNights / Math.max(1, state.properties.length * 30)) * 100));
+
+        document.getElementById('kpi-today-in').textContent = checkins;
+        document.getElementById('kpi-today-out').textContent = checkouts;
+        document.getElementById('kpi-occupancy').textContent = occ + '%';
+        document.getElementById('kpi-nights').textContent = totalNights + (totalNights === 1 ? ' noite reservada' : ' noites reservadas');
+        document.getElementById('kpi-revenue').textContent = formatMoney(totalRev);
+        document.getElementById('kpi-commission').textContent = 'Comissão (' + state.defaultCommissionPct + '%): ' + formatMoney(Math.round(totalComm));
+
+        const pendingCleanings = state.cleanings.filter(c => c.status !== 'Concluída').length;
+        const dot = document.getElementById('nav-cleaning-dot');
+        if (pendingCleanings > 0) {
+          dot.textContent = pendingCleanings;
+          dot.classList.remove('hidden');
+          dot.classList.add('flex');
+        } else {
+          dot.classList.add('hidden');
+          dot.classList.remove('flex');
+        }
+        document.getElementById('pronta-pending-pill').textContent = pendingCleanings + (pendingCleanings === 1 ? ' pendente' : ' pendentes');
+
+        const list = document.getElementById('today-bookings-list');
+        if (state.bookings.length === 0) {
+          list.innerHTML =
+            '<div class="bg-white rounded-2xl border border-dashed border-[#b89b72]/60 p-6 text-center space-y-3">' +
+              '<div class="w-12 h-12 rounded-2xl bg-[#f5f2ee] text-[#3b3532] flex items-center justify-center mx-auto">' +
+                '<svg class="w-6 h-6 text-[#b89b72]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="4" rx="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/><path d="M12 14v4M10 16h4"/></svg>' +
+              '</div>' +
+              '<div>' +
+                '<h3 class="text-sm font-extrabold text-[#3b3532]">Nenhuma reserva cadastrada</h3>' +
+                '<p class="text-[11px] text-[#6e655f] mt-0.5">Toque no botão abaixo para lançar sua primeira locação real.</p>' +
+              '</div>' +
+              '<button type="button" onclick="openNewBookingModal()" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#3b3532] text-[#b89b72] text-xs font-bold shadow-sm active:scale-95 transition">' +
+                '<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>' +
+                '<span>+ Nova Reserva</span>' +
+              '</button>' +
+            '</div>';
+          return;
+        }
+
+        const sorted = [...state.bookings].sort((a, b) => a.checkIn.localeCompare(b.checkIn));
+        list.innerHTML = sorted.map(function (b) {
+          const prop = state.properties.find(p => p.id === b.propertyId);
+          const cfg = CHANNELS[b.channel] || CHANNELS.direta;
+          const pct = b.commissionPct != null ? b.commissionPct : state.defaultCommissionPct;
+          const comm = Math.round(Number(b.total || 0) * (pct / 100));
+          const phone = String(b.phone || '').replace(/\D/g, '');
+          const waHref = phone ? 'https://wa.me/' + phone : '';
+          return (
+            '<div class="bg-white rounded-2xl border border-[#e0d9d0] p-3 shadow-sm space-y-2">' +
+              '<div class="flex items-start justify-between gap-2">' +
+                '<div class="min-w-0 flex-1" onclick="openBookingDetails(\'' + b.id + '\')">' +
+                  '<span class="inline-block px-2 py-0.5 rounded-full text-[10px] font-bold ' + cfg.badge + '">' + cfg.label + '</span>' +
+                  '<h3 class="text-sm font-extrabold text-[#3b3532] mt-1 truncate">' + esc(b.guest) + '</h3>' +
+                  '<p class="text-[11px] text-[#6e655f] truncate">' + esc(prop ? prop.name : 'Imóvel') + '</p>' +
+                '</div>' +
+                '<div class="text-right shrink-0">' +
+                  '<p class="text-sm font-extrabold text-[#3b3532]">' + formatMoney(b.total) + '</p>' +
+                  '<p class="text-[10px] font-bold text-[#b89b72]">Com.: ' + formatMoney(comm) + '</p>' +
+                '</div>' +
+              '</div>' +
+              '<div class="flex items-center justify-between pt-2 border-t border-stone-100 text-[11px]">' +
+                '<span class="font-bold text-[#3b3532]">' + formatShortDate(b.checkIn) + ' → ' + formatShortDate(b.checkOut) + '</span>' +
+                '<div class="flex items-center gap-1.5">' +
+                  (waHref ? '<a href="' + waHref + '" target="_blank" rel="noopener" class="px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-700 font-bold text-[10px] border border-emerald-200">WhatsApp</a>' : '') +
+                  '<button type="button" onclick="openBookingDetails(\'' + b.id + '\')" class="px-2.5 py-1 rounded-lg bg-[#f5f2ee] text-[#3b3532] font-bold text-[10px]">Detalhes</button>' +
+                  '<button type="button" onclick="deleteBookingById(\'' + b.id + '\')" class="p-1.5 rounded-lg bg-rose-50 text-rose-600" aria-label="Excluir">' +
+                    '<svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/></svg>' +
+                  '</button>' +
+                '</div>' +
+              '</div>' +
+            '</div>'
+          );
+        }).join('');
+      }
+
+      // Render: CALENDÁRIO MENSAL
+      window.changeCalendarMonth = function (delta) {
+        calMonth += delta;
+        if (calMonth < 0) { calMonth = 11; calYear--; }
+        if (calMonth > 11) { calMonth = 0; calYear++; }
+        renderCalendar();
+      };
+
+      window.renderCalendar = function () {
+        const select = document.getElementById('cal-property-select');
+        const prevVal = select.value;
+        select.innerHTML = state.properties.map(p => '<option value="' + p.id + '">' + esc(p.name) + '</option>').join('');
+        if (prevVal && state.properties.some(p => p.id === prevVal)) {
+          select.value = prevVal;
+        }
+        const selectedPropId = select.value;
+
+        const mDate = new Date(calYear, calMonth, 1);
+        document.getElementById('cal-month-label').textContent = mDate.toLocaleDateString('pt-BR', { month: 'long', year: 'numeric' });
+
+        const firstWeekday = mDate.getDay();
+        const daysInMonth = new Date(calYear, calMonth + 1, 0).getDate();
+        const propBookings = state.bookings.filter(b => b.propertyId === selectedPropId);
+
+        let html = '';
+        for (let i = 0; i < firstWeekday; i++) {
+          html += '<div class="h-11 rounded-xl bg-stone-50/60"></div>';
+        }
+        for (let d = 1; d <= daysInMonth; d++) {
+          const iso = calYear + '-' + String(calMonth + 1).padStart(2, '0') + '-' + String(d).padStart(2, '0');
+          const dayBooking = propBookings.find(b => iso >= b.checkIn && iso < b.checkOut);
+          const isToday = iso === TODAY;
+          if (dayBooking) {
+            const cfg = CHANNELS[dayBooking.channel] || CHANNELS.direta;
+            html += '<button type="button" onclick="openBookingDetails(\'' + dayBooking.id + '\')" class="h-11 rounded-xl border border-transparent ' + cfg.dot + ' text-white flex flex-col items-center justify-center p-0.5 shadow-sm">' +
+              '<span class="text-[11px] font-extrabold leading-none">' + d + '</span>' +
+              '<span class="text-[8px] font-medium truncate max-w-full opacity-90">' + esc(dayBooking.guest.split(' ')[0]) + '</span>' +
+            '</button>';
+          } else {
+            html += '<div class="h-11 rounded-xl border ' + (isToday ? 'border-[#b89b72] bg-[#f5f2ee] font-extrabold text-[#3b3532]' : 'border-stone-100 bg-white text-stone-600') + ' flex items-center justify-center text-[11px]">' + d + '</div>';
+          }
+        }
+        document.getElementById('calendar-days-grid').innerHTML = html;
+
+        // Lista abaixo do calendário
+        const mStart = calYear + '-' + String(calMonth + 1).padStart(2, '0') + '-01';
+        const mEnd = calYear + '-' + String(calMonth + 1).padStart(2, '0') + '-' + String(daysInMonth).padStart(2, '0');
+        const monthList = propBookings.filter(b => b.checkIn <= mEnd && b.checkOut >= mStart).sort((a, b) => a.checkIn.localeCompare(b.checkIn));
+        const wrap = document.getElementById('calendar-month-bookings');
+        if (monthList.length === 0) {
+          wrap.innerHTML = '<div class="bg-white rounded-2xl border border-dashed border-[#e0d9d0] p-4 text-center text-[11px] text-[#6e655f]">Nenhuma reserva neste mês para este imóvel.</div>';
+        } else {
+          wrap.innerHTML = monthList.map(function (b) {
+            const cfg = CHANNELS[b.channel] || CHANNELS.direta;
+            return '<button type="button" onclick="openBookingDetails(\'' + b.id + '\')" class="w-full text-left bg-white rounded-2xl border border-[#e0d9d0] p-3 flex items-center justify-between shadow-sm">' +
+              '<div class="min-w-0">' +
+                '<span class="px-2 py-0.5 rounded-full text-[9px] font-bold ' + cfg.badge + '">' + cfg.label + '</span>' +
+                '<p class="text-xs font-extrabold text-[#3b3532] mt-1 truncate">' + esc(b.guest) + '</p>' +
+              '</div>' +
+              '<span class="text-xs font-bold text-[#6e655f] shrink-0">' + formatShortDate(b.checkIn) + ' → ' + formatShortDate(b.checkOut) + '</span>' +
+            '</button>';
+          }).join('');
+        }
+      };
+
+      // Render: CASA PRONTA (Gestão e Equipe)
+      function renderCleanings() {
+        const sorted = [...state.cleanings].sort((a, b) => (a.date || '').localeCompare(b.date || ''));
+
+        // Gestão Agenda
+        const agendaEl = document.getElementById('smart-cleaning-list');
+        if (sorted.length === 0) {
+          agendaEl.innerHTML = '<div class="bg-white rounded-2xl border border-dashed border-[#1f4030]/30 p-6 text-center space-y-1">' +
+            '<h3 class="text-sm font-extrabold text-[#1f4030]">Nenhuma limpeza agendada</h3>' +
+            '<p class="text-[11px] text-stone-500">Crie uma reserva ou toque em <strong>+ Limpeza</strong> acima.</p>' +
+          '</div>';
+        } else {
+          agendaEl.innerHTML = sorted.map(function (c) {
+            const prop = state.properties.find(p => p.id === c.propertyId);
+            const cleaner = state.team.find(t => t.id === c.cleanerId);
+            const done = c.status === 'Concluída';
+            return '<div class="bg-white rounded-2xl border border-[#cddbd2] p-3 shadow-sm space-y-2">' +
+              '<div class="flex items-start justify-between gap-2">' +
+                '<div class="min-w-0">' +
+                  '<span class="px-2 py-0.5 rounded-full text-[10px] font-bold ' + (done ? 'bg-emerald-100 text-emerald-700' : 'bg-amber-100 text-amber-800') + '">' + esc(c.status) + '</span>' +
+                  '<h3 class="text-xs font-extrabold text-[#1f4030] mt-1 truncate">' + esc(prop ? prop.name : 'Imóvel') + '</h3>' +
+                  '<p class="text-[10px] text-stone-500">Data: <strong>' + formatFullDate(c.date) + '</strong> • Resp.: ' + esc(cleaner ? cleaner.name : 'A definir') + '</p>' +
+                '</div>' +
+                '<div class="flex items-center gap-1.5 shrink-0">' +
+                  '<button type="button" onclick="toggleCleaningStatus(\'' + c.id + '\')" class="px-2.5 py-1 rounded-lg text-[10px] font-bold ' + (done ? 'bg-stone-100 text-stone-600' : 'bg-[#1f4030] text-white') + '">' + (done ? 'Reabrir' : 'Concluir') + '</button>' +
+                  '<button type="button" onclick="deleteCleaning(\'' + c.id + '\')" class="p-1.5 rounded-lg bg-rose-50 text-rose-600" aria-label="Excluir">' +
+                    '<svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/></svg>' +
+                  '</button>' +
+                '</div>' +
+              '</div>' +
+              '<div class="flex items-center justify-between pt-2 border-t border-stone-100 text-[10px] font-bold">' +
+                '<span class="text-[#1f4030]">Cobrado: ' + formatMoney(c.total) + '</span>' +
+                '<span class="text-sky-700">Repasse: ' + formatMoney(c.payout) + '</span>' +
+              '</div>' +
+            '</div>';
+          }).join('');
+        }
+
+        // Equipe
+        const teamEl = document.getElementById('cp-team-list');
+        if (state.team.length === 0) {
+          teamEl.innerHTML = '<div class="bg-white rounded-2xl border border-dashed border-[#cddbd2] p-5 text-center text-[11px] text-stone-500">Nenhuma profissional cadastrada ainda.</div>';
+        } else {
+          teamEl.innerHTML = state.team.map(function (t) {
+            return '<div class="bg-white rounded-2xl border border-[#cddbd2] p-3 shadow-sm flex items-center justify-between gap-2">' +
+              '<div class="min-w-0">' +
+                '<h4 class="text-xs font-extrabold text-[#1f4030] truncate">' + esc(t.name) + '</h4>' +
+                '<p class="text-[10px] text-stone-500">Tel: ' + esc(t.phone) + ' • Diária: <strong>' + formatMoney(t.rate) + '</strong></p>' +
+              '</div>' +
+              '<button type="button" onclick="deleteTeamMember(\'' + t.id + '\')" class="p-2 rounded-xl bg-rose-50 text-rose-600" aria-label="Excluir">' +
+                '<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/></svg>' +
+              '</button>' +
+            '</div>';
+          }).join('');
+        }
+
+        // Financeiro
+        let tot = 0, pay = 0;
+        const breakdownHtml = sorted.map(function (c) {
+          const prop = state.properties.find(p => p.id === c.propertyId);
+          tot += Number(c.total || 0);
+          pay += Number(c.payout || 0);
+          const margin = Number(c.total || 0) - Number(c.payout || 0);
+          return '<div class="bg-white rounded-2xl border border-[#cddbd2] p-3 flex items-center justify-between text-[11px]">' +
+            '<span class="font-bold text-[#1f4030] truncate">' + esc(prop ? prop.name : 'Imóvel') + ' (' + formatShortDate(c.date) + ')</span>' +
+            '<span class="font-extrabold text-emerald-700 shrink-0">' + formatMoney(margin) + '</span>' +
+          '</div>';
+        }).join('');
+        document.getElementById('cp-fin-total').textContent = formatMoney(tot);
+        document.getElementById('cp-fin-payout').textContent = formatMoney(pay);
+        document.getElementById('cp-fin-margin').textContent = formatMoney(tot - pay);
+        document.getElementById('cp-fin-breakdown').innerHTML = breakdownHtml || '<div class="bg-white rounded-2xl border border-dashed border-[#cddbd2] p-4 text-center text-[11px] text-stone-500">Sem lançamentos financeiros ainda.</div>';
+
+        // Visão Simplificada Equipe Casa Pronta
+        const prontaEl = document.getElementById('pronta-cards-list');
+        if (sorted.length === 0) {
+          prontaEl.innerHTML = '<div class="bg-white rounded-3xl border border-dashed border-[#1f4030]/30 p-7 text-center space-y-1.5">' +
+            '<h3 class="text-sm font-extrabold text-[#1f4030]">Nenhuma limpeza agendada</h3>' +
+            '<p class="text-[11px] text-[#4e7356]">Quando uma reserva for criada, a ordem de limpeza aparecerá aqui.</p>' +
+          '</div>';
+        } else {
+          prontaEl.innerHTML = sorted.map(function (c) {
+            const prop = state.properties.find(p => p.id === c.propertyId);
+            const done = c.status === 'Concluída';
+            return '<div class="bg-white rounded-3xl border-2 border-[#dfe9e2] p-4 shadow-sm space-y-3">' +
+              '<div class="flex items-center justify-between">' +
+                '<span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold ' + (done ? 'bg-emerald-100 text-emerald-700' : 'bg-[#dfe9e2] text-[#1f4030]') + '">' + esc(c.status) + '</span>' +
+                '<span class="text-xs font-extrabold text-[#1f4030]">' + formatFullDate(c.date) + '</span>' +
+              '</div>' +
+              '<div>' +
+                '<h3 class="text-sm font-extrabold text-[#1f4030]">' + esc(prop ? prop.name : 'Imóvel') + '</h3>' +
+                '<p class="text-[11px] text-stone-500 mt-0.5">' + esc(prop ? prop.address : '') + '</p>' +
+                (c.notes ? '<p class="text-[11px] text-[#4e7356] font-medium mt-1">Obs.: ' + esc(c.notes) + '</p>' : '') +
+              '</div>' +
+              '<div class="bg-[#eef4f0] rounded-xl px-3 py-2 flex items-center justify-between text-xs">' +
+                '<span class="font-bold text-[#4e7356]">Valor do Repasse</span>' +
+                '<span class="font-extrabold text-[#1f4030]">' + formatMoney(c.payout) + '</span>' +
+              '</div>' +
+              '<div class="space-y-1.5">' +
+                c.checklist.map(function (item, idx) {
+                  return '<label class="flex items-center gap-2 p-2 rounded-xl bg-stone-50 border border-stone-200 cursor-pointer">' +
+                    '<input type="checkbox" ' + (item.done ? 'checked' : '') + ' onchange="toggleChecklistItem(\'' + c.id + '\',' + idx + ')" class="w-4 h-4 accent-[#1f4030]" />' +
+                    '<span class="text-xs ' + (item.done ? 'line-through text-stone-400' : 'text-stone-700') + '">' + esc(item.label) + '</span>' +
+                  '</label>';
+                }).join('') +
+              '</div>' +
+              (!done
+                ? '<button type="button" onclick="toggleCleaningStatus(\'' + c.id + '\')" class="w-full py-2.5 rounded-2xl bg-[#1f4030] text-white text-xs font-bold shadow-sm">Marcar como Concluída</button>'
+                : '<div class="py-2 rounded-2xl bg-emerald-50 text-emerald-700 text-xs font-bold text-center">✓ Limpeza Concluída</div>') +
+            '</div>';
+          }).join('');
+        }
+      }
+
+      // Render: iCAL & IMÓVEIS
+      function renderIcalProperties() {
+        const list = document.getElementById('ical-properties-list');
+        list.innerHTML = state.properties.map(function (p) {
+          const ic = p.icals || {};
+          return '<div class="bg-white rounded-2xl border border-[#e0d9d0] p-3.5 shadow-sm space-y-3">' +
+            '<div class="flex items-start justify-between gap-2">' +
+              '<div class="min-w-0">' +
+                '<h3 class="text-sm font-extrabold text-[#3b3532] leading-snug">' + esc(p.name) + '</h3>' +
+                '<p class="text-[11px] text-[#6e655f] mt-0.5">' + esc(p.address) + '</p>' +
+              '</div>' +
+              '<div class="flex items-center gap-1 shrink-0">' +
+                '<button type="button" onclick="openPropertyModal(\'' + p.id + '\')" class="px-2.5 py-1.5 rounded-xl bg-[#f5f2ee] text-[#3b3532] text-[10px] font-bold">Editar</button>' +
+                '<button type="button" onclick="deleteProperty(\'' + p.id + '\')" class="p-1.5 rounded-xl bg-rose-50 text-rose-600" aria-label="Excluir">' +
+                  '<svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/></svg>' +
+                '</button>' +
+              '</div>' +
+            '</div>' +
+            '<div class="space-y-1.5 text-[10px]">' +
+              renderIcalRow('Airbnb', 'text-rose-700', ic.airbnb, p.id, 'airbnb') +
+              renderIcalRow('Booking.com', 'text-blue-700', ic.booking, p.id, 'booking') +
+              renderIcalRow('Vrbo', 'text-purple-700', ic.vrbo, p.id, 'vrbo') +
+              renderIcalRow('Direta', 'text-emerald-700', ic.direta, p.id, 'direta') +
+            '</div>' +
+            '<div class="bg-[#f5f2ee] rounded-xl p-2.5 border border-[#e0d9d0] text-[11px] space-y-1">' +
+              '<p class="font-bold text-[#3b3532] text-[10px] uppercase">Pasta do Imóvel</p>' +
+              (p.driveLink ? '<a href="' + esc(p.driveLink) + '" target="_blank" rel="noopener" class="inline-block text-blue-700 font-bold underline">Abrir Link do Drive / Fotos</a>' : '<p class="text-stone-400">Nenhum link de fotos adicionado.</p>') +
+              (p.notes ? '<p class="text-[#6e655f]">' + esc(p.notes) + '</p>' : '') +
+            '</div>' +
+          '</div>';
+        }).join('');
+      }
+
+      function renderIcalRow(label, colorClass, value, propId, key) {
+        return '<div class="flex items-center gap-1.5 bg-stone-50 border border-stone-200 rounded-xl px-2.5 py-1.5">' +
+          '<span class="font-extrabold w-20 shrink-0 ' + colorClass + '">' + label + '</span>' +
+          '<input type="text" readonly value="' + esc(value || '') + '" placeholder="Não configurado" class="flex-1 min-w-0 bg-transparent text-stone-600 outline-none truncate" />' +
+          '<button type="button" onclick="copyIcal(\'' + propId + '\',\'' + key + '\')" class="px-2 py-1 rounded-lg bg-[#3b3532] text-[#b89b72] font-bold shrink-0">Copiar</button>' +
+        '</div>';
+      }
+
+      window.copyIcal = function (propId, key) {
+        const p = state.properties.find(x => x.id === propId);
+        if (!p || !p.icals) return;
+        copyText(p.icals[key] || '', 'Link iCal copiado!');
+      };
+
+      // Ações de Reserva
+      window.openNewBookingModal = function () {
+        document.getElementById('nb-property').innerHTML = state.properties.map(p => '<option value="' + p.id + '">' + esc(p.name) + '</option>').join('');
+        document.getElementById('nb-guest').value = '';
+        document.getElementById('nb-phone').value = '';
+        document.getElementById('nb-total').value = '';
+        document.getElementById('nb-checkin').value = TODAY;
+        const tomorrow = new Date();
+        tomorrow.setDate(tomorrow.getDate() + 2);
+        document.getElementById('nb-checkout').value = tomorrow.getFullYear() + '-' + String(tomorrow.getMonth() + 1).padStart(2, '0') + '-' + String(tomorrow.getDate()).padStart(2, '0');
+        document.getElementById('nb-commission').value = state.defaultCommissionPct;
+        document.getElementById('nb-cleaning-fee').value = state.team[0] ? state.team[0].rate : 180;
+        document.getElementById('nb-notes').value = '';
+        document.getElementById('nb-error').classList.add('hidden');
+        openModal('modal-new-booking');
+      };
+
+      window.handleCreateBooking = function (e) {
+        e.preventDefault();
+        const checkIn = document.getElementById('nb-checkin').value;
+        const checkOut = document.getElementById('nb-checkout').value;
+        const err = document.getElementById('nb-error');
+        if (checkOut <= checkIn) {
+          err.textContent = 'A data de check-out deve ser posterior ao check-in.';
+          err.classList.remove('hidden');
+          return;
+        }
+        const propertyId = document.getElementById('nb-property').value;
+        const bookingId = 'b-' + Date.now();
+        const cleaningFee = Number(document.getElementById('nb-cleaning-fee').value || 0);
+        const notes = document.getElementById('nb-notes').value.trim();
+
+        state.bookings.push({
+          id: bookingId,
+          propertyId: propertyId,
+          channel: document.getElementById('nb-channel').value,
+          guest: document.getElementById('nb-guest').value.trim(),
+          phone: (document.getElementById('nb-phone').value || '').replace(/\D/g, ''),
+          checkIn: checkIn,
+          checkOut: checkOut,
+          total: Number(document.getElementById('nb-total').value || 0),
+          commissionPct: Number(document.getElementById('nb-commission').value || state.defaultCommissionPct),
+          notes: notes
+        });
+
+        // Cria automaticamente a ordem de limpeza vinculada na Casa Pronta
+        state.cleanings.push({
+          id: 'cl-' + Date.now(),
+          bookingId: bookingId,
+          propertyId: propertyId,
+          cleanerId: state.team[0] ? state.team[0].id : '',
+          date: checkOut,
+          status: 'Pendente',
+          total: cleaningFee + 70,
+          payout: cleaningFee,
+          notes: notes ? 'Check-out de hóspede • ' + notes : 'Limpeza automática de check-out',
+          checklist: DEFAULT_CHECKLIST.map(label => ({ label: label, done: false }))
+        });
+
+        saveState();
+        closeModal('modal-new-booking');
+        renderAll();
+        showToast('Reserva salva & limpeza agendada!');
+      };
+
+      window.openBookingDetails = function (id) {
+        const b = state.bookings.find(x => x.id === id);
+        if (!b) return;
+        activeBookingId = id;
+        const prop = state.properties.find(p => p.id === b.propertyId);
+        const cfg = CHANNELS[b.channel] || CHANNELS.direta;
+        const pct = b.commissionPct != null ? b.commissionPct : state.defaultCommissionPct;
+        const comm = Math.round(Number(b.total || 0) * (pct / 100));
+
+        document.getElementById('bd-header').className = 'p-4 text-white flex items-start justify-between sticky top-0 z-10 ' + cfg.header;
+        document.getElementById('bd-channel').textContent = cfg.label;
+        document.getElementById('bd-guest').textContent = b.guest;
+        document.getElementById('bd-phone').textContent = b.phone ? 'WhatsApp: +' + b.phone : 'Sem telefone cadastrado';
+        document.getElementById('bd-property').textContent = prop ? prop.name : 'Imóvel';
+        document.getElementById('bd-address').textContent = prop ? prop.address : '';
+        document.getElementById('bd-checkin').textContent = formatFullDate(b.checkIn);
+        document.getElementById('bd-checkout').textContent = formatFullDate(b.checkOut);
+        document.getElementById('bd-total').textContent = formatMoney(b.total);
+        document.getElementById('bd-comm-label').textContent = 'Comissão (' + pct + '%)';
+        document.getElementById('bd-comm-val').textContent = formatMoney(comm);
+        document.getElementById('bd-owner-val').textContent = formatMoney(Number(b.total || 0) - comm);
+
+        const notesWrap = document.getElementById('bd-notes-wrap');
+        if (b.notes) {
+          notesWrap.textContent = 'Obs.: ' + b.notes;
+          notesWrap.classList.remove('hidden');
+        } else {
+          notesWrap.classList.add('hidden');
+        }
+
+        const phone = String(b.phone || '').replace(/\D/g, '');
+        const pName = prop ? prop.name : 'nosso imóvel';
+        const msgWelcome = 'Olá, ' + b.guest + '! Seja bem-vindo(a) ao ' + pName + '. Seu check-in está confirmado para ' + formatFullDate(b.checkIn) + '. Qualquer dúvida, estou à disposição!';
+        const msgGuide = 'Olá, ' + b.guest + '! Segue nosso guia rápido da região para aproveitar ao máximo sua estadia em ' + (prop ? prop.address : '') + '. ' + (prop && prop.notes ? prop.notes : '');
+        const msgCheckout = 'Olá, ' + b.guest + '! Lembramos que seu check-out no ' + pName + ' é dia ' + formatFullDate(b.checkOut) + '. Esperamos que tenha tido uma excelente estadia!';
+
+        const base = phone ? 'https://wa.me/' + phone + '?text=' : 'https://wa.me/?text=';
+        document.getElementById('bd-whatsapp-buttons').innerHTML =
+          '<a href="' + base + encodeURIComponent(msgWelcome) + '" target="_blank" rel="noopener" class="w-full py-2.5 rounded-xl bg-emerald-600 text-white text-xs font-bold flex items-center justify-center">Boas-vindas / Check-in</a>' +
+          '<a href="' + base + encodeURIComponent(msgGuide) + '" target="_blank" rel="noopener" class="w-full py-2.5 rounded-xl bg-white border border-emerald-300 text-emerald-800 text-xs font-bold flex items-center justify-center">Guia da região</a>' +
+          '<a href="' + base + encodeURIComponent(msgCheckout) + '" target="_blank" rel="noopener" class="w-full py-2.5 rounded-xl bg-white border border-emerald-300 text-emerald-800 text-xs font-bold flex items-center justify-center">Lembrete de Check-out</a>';
+
+        openModal('modal-booking-details');
+      };
+
+      window.deleteBookingById = function (id) {
+        askConfirm('Excluir reserva?', 'A ordem de limpeza vinculada também será removida.', function () {
+          state.bookings = state.bookings.filter(b => b.id !== id);
+          state.cleanings = state.cleanings.filter(c => c.bookingId !== id);
+          saveState();
+          renderAll();
+          showToast('Reserva excluída.');
+        });
+      };
+
+      window.confirmDeleteBooking = function () {
+        if (!activeBookingId) return;
+        closeModal('modal-booking-details');
+        window.deleteBookingById(activeBookingId);
+      };
+
+      // Ações de Imóvel
+      window.openPropertyModal = function (id) {
+        const p = id ? state.properties.find(x => x.id === id) : null;
+        document.getElementById('mp-title').textContent = p ? 'Editar Imóvel & iCal' : 'Novo Imóvel';
+        document.getElementById('mp-id').value = p ? p.id : '';
+        document.getElementById('mp-name').value = p ? p.name : '';
+        document.getElementById('mp-address').value = p ? p.address : '';
+        document.getElementById('mp-ical-airbnb').value = p && p.icals ? p.icals.airbnb : '';
+        document.getElementById('mp-ical-booking').value = p && p.icals ? p.icals.booking : '';
+        document.getElementById('mp-ical-vrbo').value = p && p.icals ? p.icals.vrbo : '';
+        document.getElementById('mp-ical-direta').value = p && p.icals ? p.icals.direta : '';
+        document.getElementById('mp-drive').value = p ? p.driveLink || '' : '';
+        document.getElementById('mp-desc').value = p ? p.description || '' : '';
+        document.getElementById('mp-notes').value = p ? p.notes || '' : '';
+        openModal('modal-property');
+      };
+
+      window.handleSaveProperty = function (e) {
+        e.preventDefault();
+        const id = document.getElementById('mp-id').value;
+        const data = {
+          name: document.getElementById('mp-name').value.trim(),
+          address: document.getElementById('mp-address').value.trim(),
+          driveLink: document.getElementById('mp-drive').value.trim(),
+          description: document.getElementById('mp-desc').value.trim(),
+          notes: document.getElementById('mp-notes').value.trim(),
+          icals: {
+            airbnb: document.getElementById('mp-ical-airbnb').value.trim(),
+            booking: document.getElementById('mp-ical-booking').value.trim(),
+            vrbo: document.getElementById('mp-ical-vrbo').value.trim(),
+            direta: document.getElementById('mp-ical-direta').value.trim()
+          }
+        };
+        if (id) {
+          const p = state.properties.find(x => x.id === id);
+          if (p) Object.assign(p, data);
+        } else {
+          state.properties.push(Object.assign({ id: 'prop-' + Date.now() }, data));
+        }
+        saveState();
+        closeModal('modal-property');
+        renderAll();
+        showToast('Imóvel salvo com sucesso!');
+      };
+
+      window.deleteProperty = function (id) {
+        if (state.properties.length <= 1) {
+          showToast('Mantenha pelo menos 1 imóvel cadastrado.');
+          return;
+        }
+        askConfirm('Excluir imóvel?', 'Reservas e limpezas deste imóvel também serão removidas.', function () {
+          state.properties = state.properties.filter(p => p.id !== id);
+          state.bookings = state.bookings.filter(b => b.propertyId !== id);
+          state.cleanings = state.cleanings.filter(c => c.propertyId !== id);
+          saveState();
+          renderAll();
+          showToast('Imóvel excluído.');
+        });
+      };
+
+      // Ações de Limpeza & Equipe
+      window.openNewCleaningModal = function () {
+        document.getElementById('nc-property').innerHTML = state.properties.map(p => '<option value="' + p.id + '">' + esc(p.name) + '</option>').join('');
+        document.getElementById('nc-cleaner').innerHTML = '<option value="">A definir</option>' + state.team.map(t => '<option value="' + t.id + '">' + esc(t.name) + '</option>').join('');
+        document.getElementById('nc-date').value = TODAY;
+        document.getElementById('nc-notes').value = '';
+        openModal('modal-new-cleaning');
+      };
+
+      window.handleCreateCleaning = function (e) {
+        e.preventDefault();
+        state.cleanings.push({
+          id: 'cl-' + Date.now(),
+          bookingId: '',
+          propertyId: document.getElementById('nc-property').value,
+          cleanerId: document.getElementById('nc-cleaner').value,
+          date: document.getElementById('nc-date').value,
+          status: 'Pendente',
+          total: Number(document.getElementById('nc-total').value || 0),
+          payout: Number(document.getElementById('nc-payout').value || 0),
+          notes: document.getElementById('nc-notes').value.trim(),
+          checklist: DEFAULT_CHECKLIST.map(label => ({ label: label, done: false }))
+        });
+        saveState();
+        closeModal('modal-new-cleaning');
+        renderAll();
+        showToast('Limpeza agendada!');
+      };
+
+      window.toggleCleaningStatus = function (id) {
+        const c = state.cleanings.find(x => x.id === id);
+        if (!c) return;
+        c.status = c.status === 'Concluída' ? 'Pendente' : 'Concluída';
+        if (c.status === 'Concluída') c.checklist.forEach(item => { item.done = true; });
+        saveState();
+        renderAll();
+        showToast('Status: ' + c.status);
+      };
+
+      window.toggleChecklistItem = function (cleaningId, idx) {
+        const c = state.cleanings.find(x => x.id === cleaningId);
+        if (!c || !c.checklist[idx]) return;
+        c.checklist[idx].done = !c.checklist[idx].done;
+        saveState();
+        renderCleanings();
+      };
+
+      window.deleteCleaning = function (id) {
+        askConfirm('Excluir limpeza?', 'Essa ordem será removida da agenda.', function () {
+          state.cleanings = state.cleanings.filter(c => c.id !== id);
+          saveState();
+          renderAll();
+          showToast('Limpeza excluída.');
+        });
+      };
+
+      window.openNewTeamModal = function () {
+        document.getElementById('tm-name').value = '';
+        document.getElementById('tm-phone').value = '';
+        document.getElementById('tm-rate').value = 180;
+        openModal('modal-new-team');
+      };
+
+      window.handleCreateTeam = function (e) {
+        e.preventDefault();
+        state.team.push({
+          id: 'tm-' + Date.now(),
+          name: document.getElementById('tm-name').value.trim(),
+          phone: document.getElementById('tm-phone').value.trim(),
+          rate: Number(document.getElementById('tm-rate').value || 0)
+        });
+        saveState();
+        closeModal('modal-new-team');
+        renderAll();
+        showToast('Profissional cadastrada!');
+      };
+
+      window.deleteTeamMember = function (id) {
+        askConfirm('Remover profissional?', 'Ela será removida da lista da equipe.', function () {
+          state.team = state.team.filter(t => t.id !== id);
+          state.cleanings.forEach(c => { if (c.cleanerId === id) c.cleanerId = ''; });
+          saveState();
+          renderAll();
+          showToast('Profissional removida.');
+        });
+      };
+
+      function renderAll() {
+        renderToday();
+        renderCalendar();
+        renderCleanings();
+        renderIcalProperties();
+      }
+
+      // Inicialização
+      document.addEventListener('DOMContentLoaded', function () {
+        loadState();
+        document.getElementById('header-date-pill').textContent = new Date().toLocaleDateString('pt-BR', { day: '2-digit', month: 'short' });
+        applyTheme();
+        renderAll();
+      });
+    })();
+  </script>
+</body>
+</html>
