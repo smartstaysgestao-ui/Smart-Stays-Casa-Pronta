@@ -1563,5 +1563,150 @@
       });
     })();
   </script>
+<!-- Botão de Backup Automático (Exportar / Restaurar) -->
+<div style="position:fixed;bottom:14px;right:14px;z-index:9999;display:flex;gap:8px;font-family:sans-serif;">
+  <button onclick="exportarBackup()" style="background:#0f766e;color:#fff;border:none;padding:10px 14px;border-radius:999px;font-size:13px;font-weight:600;box-shadow:0 4px 12px rgba(0,0,0,0.2);cursor:pointer;">
+    ⬇ Exportar Backup
+  </button>
+  <button onclick="document.getElementById('inputBackup').click()" style="background:#334155;color:#fff;border:none;padding:10px 14px;border-radius:999px;font-size:13px;font-weight:600;box-shadow:0 4px 12px rgba(0,0,0,0.2);cursor:pointer;">
+    ⬆ Restaurar
+  </button>
+  <input id="inputBackup" type="file" accept=".json" style="display:none" onchange="importarBackup(event)">
+</div>
+
+<script>
+  function exportarBackup() {
+    const dados = {};
+    for (let i = 0; i < localStorage.length; i++) {
+      const chave = localStorage.key(i);
+      dados[chave] = localStorage.getItem(chave);
+    }
+    if (Object.keys(dados).length === 0) {
+      alert('Ainda não há dados salvos para exportar.');
+      return;
+    }
+    const blob = new Blob([JSON.stringify(dados, null, 2)], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'backup_smart_stays_' + new Date().toISOString().slice(0, 10) + '.json';
+    a.click();
+    URL.revokeObjectURL(url);
+  }
+
+  function importarBackup(event) {
+    const arquivo = event.target.files[0];
+    if (!arquivo) return;
+    const leitor = new FileReader();
+    leitor.onload = function(e) {
+      try {
+        const dados = JSON.parse(e.target.result);
+        Object.keys(dados).forEach(chave => localStorage.setItem(chave, dados[chave]));
+        alert('Backup restaurado com sucesso! A página será atualizada.');
+        location.reload();
+      } catch (err) {
+        alert('Arquivo de backup inválido. Selecione o arquivo .json gerado pelo app.');
+      }
+    };
+    leitor.readAsText(arquivo);
+  }
+</script>
+<!-- Botão de Backup Automático (Exportar / Restaurar) -->
+<div style="position:fixed;bottom:14px;right:14px;z-index:9999;display:flex;gap:8px;font-family:sans-serif;">
+  <button onclick="exportarBackup()" style="background:#0f766e;color:#fff;border:none;padding:10px 14px;border-radius:999px;font-size:13px;font-weight:600;box-shadow:0 4px 12px rgba(0,0,0,0.2);cursor:pointer;">
+    ⬇ Exportar Backup
+  </button>
+  <button onclick="document.getElementById('inputBackup').click()" style="background:#334155;color:#fff;border:none;padding:10px 14px;border-radius:999px;font-size:13px;font-weight:600;box-shadow:0 4px 12px rgba(0,0,0,0.2);cursor:pointer;">
+    ⬆ Restaurar
+  </button>
+  <input id="inputBackup" type="file" accept=".json" style="display:none" onchange="importarBackup(event)">
+</div>
+
+<script>
+  function exportarBackup() {
+    const dados = {};
+    for (let i = 0; i < localStorage.length; i++) {
+      const chave = localStorage.key(i);
+      dados[chave] = localStorage.getItem(chave);
+    }
+    if (Object.keys(dados).length === 0) {
+      alert('Ainda não há dados salvos para exportar.');
+      return;
+    }
+    const blob = new Blob([JSON.stringify(dados, null, 2)], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'backup_smart_stays_' + new Date().toISOString().slice(0, 10) + '.json';
+    a.click();
+    URL.revokeObjectURL(url);
+  }
+
+  function importarBackup(event) {
+    const arquivo = event.target.files[0];
+    if (!arquivo) return;
+    const leitor = new FileReader();
+    leitor.onload = function(e) {
+      try {
+        const dados = JSON.parse(e.target.result);
+        Object.keys(dados).forEach(chave => localStorage.setItem(chave, dados[chave]));
+        alert('Backup restaurado com sucesso! A página será atualizada.');
+        location.reload();
+      } catch (err) {
+        alert('Arquivo de backup inválido. Selecione o arquivo .json gerado pelo app.');
+      }
+    };
+    leitor.readAsText(arquivo);
+  }
+</script>
+<!-- Botão de Backup Automático (Exportar / Restaurar) -->
+<div style="position:fixed;bottom:14px;right:14px;z-index:9999;display:flex;gap:8px;font-family:sans-serif;">
+  <button onclick="exportarBackup()" style="background:#0f766e;color:#fff;border:none;padding:10px 14px;border-radius:999px;font-size:13px;font-weight:600;box-shadow:0 4px 12px rgba(0,0,0,0.2);cursor:pointer;">
+    ⬇ Exportar Backup
+  </button>
+  <button onclick="document.getElementById('inputBackup').click()" style="background:#334155;color:#fff;border:none;padding:10px 14px;border-radius:999px;font-size:13px;font-weight:600;box-shadow:0 4px 12px rgba(0,0,0,0.2);cursor:pointer;">
+    ⬆ Restaurar
+  </button>
+  <input id="inputBackup" type="file" accept=".json" style="display:none" onchange="importarBackup(event)">
+</div>
+
+<script>
+  function exportarBackup() {
+    const dados = {};
+    for (let i = 0; i < localStorage.length; i++) {
+      const chave = localStorage.key(i);
+      dados[chave] = localStorage.getItem(chave);
+    }
+    if (Object.keys(dados).length === 0) {
+      alert('Ainda não há dados salvos para exportar.');
+      return;
+    }
+    const blob = new Blob([JSON.stringify(dados, null, 2)], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'backup_smart_stays_' + new Date().toISOString().slice(0, 10) + '.json';
+    a.click();
+    URL.revokeObjectURL(url);
+  }
+
+  function importarBackup(event) {
+    const arquivo = event.target.files[0];
+    if (!arquivo) return;
+    const leitor = new FileReader();
+    leitor.onload = function(e) {
+      try {
+        const dados = JSON.parse(e.target.result);
+        Object.keys(dados).forEach(chave => localStorage.setItem(chave, dados[chave]));
+        alert('Backup restaurado com sucesso! A página será atualizada.');
+        location.reload();
+      } catch (err) {
+        alert('Arquivo de backup inválido. Selecione o arquivo .json gerado pelo app.');
+      }
+    };
+    leitor.readAsText(arquivo);
+  }
+</script>
+
 </body>
 </html>
